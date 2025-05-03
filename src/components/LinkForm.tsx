@@ -1,0 +1,183 @@
+import React, { useState, useEffect } from 'react';
+import { FormData, Category } from '../types';
+import { useApiSubmit } from '../hooks/useApiSubmit';
+import { ChevronDown, X } from 'lucide-react';
+
+const categories: Category[] = [
+  { id: 'design', name: 'Design' },
+  { id: 'development', name: 'Development' },
+  { id: 'marketing', name: 'Marketing' },
+  { id: 'business', name: 'Business' },
+  { id: 'personal', name: 'Personal' },
+  { id: 'education', name: 'Education' },
+  { id: 'technology', name: 'Technology' },
+  { id: 'science', name: 'Science' },
+  { id: 'health', name: 'Health' },
+  { id: 'finance', name: 'Finance' },
+  { id: 'art', name: 'Art' },
+  { id: 'music', name: 'Music' },
+  { id: 'sports', name: 'Sports' },
+  { id: 'travel', name: 'Travel' },
+  { id: 'food', name: 'Food' },
+  { id: 'lifestyle', name: 'Lifestyle' },
+  { id: 'news', name: 'News' },
+  { id: 'other', name: 'Other' },
+];
+
+const LinkForm: React.FC = () => {
+  const [formData, setFormData] = useState<FormData>({
+    link: '',
+    categories: [],
+  });
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isButtonPressed, setIsButtonPressed] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  
+  const { submit, isLoading, response, error, reset } = useApiSubmit();
+
+  const handleLinkChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({ ...formData, link: e.target.value });
+  };
+
+  const handleCategorySelect = (categoryId: string) => {
+    if (!formData.categories.includes(categoryId)) {
+      setFormData(prev => ({
+        ...prev,
+        categories: [...prev.categories, categoryId]
+      }));
+    }
+  };
+
+  const handleCategoryRemove = (categoryId: string) => {
+    setFormData(prev => ({
+      ...prev,
+      categories: prev.categories.filter(id => id !== categoryId)
+    }));
+  };
+
+  const handleSubmit = async () => {
+    if (!formData.link || formData.categories.length === 0) {
+      return;
+    }
+    
+    setIsButtonPressed(true);
+    await submit(formData);
+    
+    setTimeout(() => {
+      setIsButtonPressed(false);
+    }, 200);
+  };
+  
+  useEffect(() => {
+    if (response?.success) {
+      setIsSuccess(true);
+      setFormData({ link: '', categories: [] });
+      
+      setTimeout(() => {
+        setIsSuccess(false);
+        reset();
+      }, 2000);
+    }
+  }, [response, reset]);
+
+  const selectedCategories = formData.categories.map(id => 
+    categories.find(cat => cat.id === id)
+  ).filter(Boolean) as Category[];
+
+  return (
+    <div className="px-6 pb-6">
+      <div className="flex flex-col gap-4 w-full">
+        <div className="relative">
+          <input
+            type="url"
+            value={formData.link}
+            onChange={handleLinkChange}
+            placeholder="Link"
+            className="w-full bg-neutral-800/80 backdrop-blur-sm text-white py-5 px-6 rounded-full text-lg placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300"
+          />
+        </div>
+        
+        <div className="relative">
+          <button
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className="w-full bg-neutral-800/80 backdrop-blur-sm text-white py-3 px-4 rounded-full text-lg flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300 min-h-[60px] flex-wrap"
+          >
+            {selectedCategories.length > 0 ? (
+              <div className="flex flex-wrap gap-2 flex-1">
+                {selectedCategories.map((category) => (
+                  <div
+                    key={category.id}
+                    className="bg-blue-600/20 text-white px-3 py-1 rounded-full flex items-center gap-2"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleCategoryRemove(category.id);
+                    }}
+                  >
+                    <span>{category.name}</span>
+                    <X size={14} className="cursor-pointer hover:text-blue-300 transition-colors" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <span className="text-neutral-500">Select categories</span>
+            )}
+            <ChevronDown 
+              size={20} 
+              className={`text-neutral-400 transition-transform duration-300 ml-auto ${isDropdownOpen ? 'rotate-180' : ''}`} 
+            />
+          </button>
+          
+          {isDropdownOpen && (
+            <div className="absolute left-0 right-0 mt-2 bg-neutral-800 rounded-xl overflow-hidden z-10 shadow-lg transform origin-top transition-all duration-300 animate-dropdown max-h-64 overflow-y-auto hide-scrollbar">
+              {categories.map((category) => (
+                <button
+                  key={category.id}
+                  onClick={() => handleCategorySelect(category.id)}
+                  className={`w-full text-left py-3 px-6 text-white hover:bg-neutral-700 transition-colors duration-150 ${
+                    formData.categories.includes(category.id) ? 'bg-blue-600/20' : ''
+                  }`}
+                >
+                  {category.name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        
+        <button
+          onClick={handleSubmit}
+          disabled={isLoading || !formData.link || formData.categories.length === 0}
+          className={`
+            mt-4 py-5 px-10 rounded-full text-xl font-semibold transition-all duration-300
+            ${isButtonPressed ? 'transform scale-95' : ''}
+            ${isSuccess ? 'bg-green-500 text-white' : 'bg-blue-600 text-white'}
+            ${(!formData.link || formData.categories.length === 0) ? 'opacity-70' : 'opacity-100'}
+            focus:outline-none focus:ring-2 focus:ring-blue-700
+          `}
+        >
+          {isLoading ? (
+            <span className="flex items-center justify-center">
+              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Processing...
+            </span>
+          ) : isSuccess ? (
+            'Submitted!'
+          ) : (
+            'Snip'
+          )}
+        </button>
+        
+        {error && (
+          <div className="mt-2 text-red-400 text-sm px-4">
+            {error}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default LinkForm;
