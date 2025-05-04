@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { FormData, Category } from '../types';
 import { useApiSubmit } from '../hooks/useApiSubmit';
 import { ChevronDown, X } from 'lucide-react';
@@ -28,8 +28,22 @@ const LinkForm: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isButtonPressed, setIsButtonPressed] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { submit, isLoading, response, error, reset } = useApiSubmit();
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const handleLinkChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, url: e.target.value });
@@ -93,7 +107,7 @@ const LinkForm: React.FC = () => {
           />
         </div>
 
-        <div className="relative">
+        <div className="relative" ref={dropdownRef}>
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             className="w-full bg-neutral-800/80 backdrop-blur-sm text-white py-3 px-4 rounded-full text-lg flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300 min-h-[60px] flex-wrap"

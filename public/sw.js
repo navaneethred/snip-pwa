@@ -1,4 +1,4 @@
-const CACHE_NAME = 'linksnip-cache-v1';
+const CACHE_NAME = 'snip-cache-v1';
 const urlsToCache = [
   '/',
   '/index.html',
