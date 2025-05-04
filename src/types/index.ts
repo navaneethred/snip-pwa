@@ -4,7 +4,7 @@ export interface Category {
 }
 
 export interface FormData {
-  link: string;
+  url: string;
   categories: string[];
 }
 

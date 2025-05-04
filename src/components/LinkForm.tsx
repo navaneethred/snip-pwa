@@ -22,7 +22,7 @@ const categories: Category[] = [
 
 const LinkForm: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
-    link: '',
+    url: '',
     categories: [],
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -32,7 +32,7 @@ const LinkForm: React.FC = () => {
   const { submit, isLoading, response, error, reset } = useApiSubmit();
 
   const handleLinkChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, link: e.target.value });
+    setFormData({ ...formData, url: e.target.value });
   };
 
   const handleCategorySelect = (categoryId: string) => {
@@ -52,7 +52,7 @@ const LinkForm: React.FC = () => {
   };
 
   const handleSubmit = async () => {
-    if (!formData.link || formData.categories.length === 0) {
+    if (!formData.url || formData.categories.length === 0) {
       return;
     }
 
@@ -67,7 +67,7 @@ const LinkForm: React.FC = () => {
   useEffect(() => {
     if (response?.success) {
       setIsSuccess(true);
-      setFormData({ link: '', categories: [] });
+      setFormData({ url: '', categories: [] });
 
       setTimeout(() => {
         setIsSuccess(false);
@@ -86,7 +86,7 @@ const LinkForm: React.FC = () => {
         <div className="relative">
           <input
             type="url"
-            value={formData.link}
+            value={formData.url}
             onChange={handleLinkChange}
             placeholder="Link"
             className="w-full bg-neutral-800/80 backdrop-blur-sm text-white py-5 px-6 rounded-full text-lg placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300"
@@ -141,12 +141,12 @@ const LinkForm: React.FC = () => {
 
         <button
           onClick={handleSubmit}
-          disabled={isLoading || !formData.link || formData.categories.length === 0}
+          disabled={isLoading || !formData.url || formData.categories.length === 0}
           className={`
             mt-4 py-5 px-10 rounded-full text-xl font-semibold transition-all duration-300
             ${isButtonPressed ? 'transform scale-95' : ''}
             ${isSuccess ? 'bg-green-500 text-white' : 'bg-blue-600 text-white'}
-            ${(!formData.link || formData.categories.length === 0) ? 'opacity-70' : 'opacity-100'}
+            ${(!formData.url || formData.categories.length === 0) ? 'opacity-70' : 'opacity-100'}
             focus:outline-none focus:ring-2 focus:ring-blue-700
           `}
         >
