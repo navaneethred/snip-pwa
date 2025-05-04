@@ -11,7 +11,7 @@ export const submitLink = async (data: FormData): Promise<ApiResponse> => {
       },
       body: JSON.stringify(data),
     });
-    
+
     return await response.json();
   } catch (error) {
     console.error('API error:', error);

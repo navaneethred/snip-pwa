@@ -4,24 +4,20 @@ import { useApiSubmit } from '../hooks/useApiSubmit';
 import { ChevronDown, X } from 'lucide-react';
 
 const categories: Category[] = [
-  { id: 'design', name: 'Design' },
-  { id: 'development', name: 'Development' },
-  { id: 'marketing', name: 'Marketing' },
-  { id: 'business', name: 'Business' },
-  { id: 'personal', name: 'Personal' },
-  { id: 'education', name: 'Education' },
-  { id: 'technology', name: 'Technology' },
-  { id: 'science', name: 'Science' },
-  { id: 'health', name: 'Health' },
-  { id: 'finance', name: 'Finance' },
-  { id: 'art', name: 'Art' },
-  { id: 'music', name: 'Music' },
-  { id: 'sports', name: 'Sports' },
-  { id: 'travel', name: 'Travel' },
-  { id: 'food', name: 'Food' },
-  { id: 'lifestyle', name: 'Lifestyle' },
-  { id: 'news', name: 'News' },
-  { id: 'other', name: 'Other' },
+  { id: "dress", name: "Dress" },
+  { id: "comedy", name: "Comedy" },
+  { id: "gaming", name: "Gaming" },
+  { id: "food", name: "Food" },
+  { id: "dance", name: "Dance" },
+  { id: "acting", name: "Acting" },
+  { id: "music", name: "Music" },
+  { id: "beauty", name: "Beauty" },
+  { id: "animals", name: "Animals" },
+  { id: "sports", name: "Sports" },
+  { id: "nature", name: "Nature" },
+  { id: "house", name: "House" },
+  { id: "motivational", name: "Motivational" },
+  { id: "others", name: "Others" },
 ];
 
 const LinkForm: React.FC = () => {
@@ -32,7 +28,7 @@ const LinkForm: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isButtonPressed, setIsButtonPressed] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  
+
   const { submit, isLoading, response, error, reset } = useApiSubmit();
 
   const handleLinkChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -59,20 +55,20 @@ const LinkForm: React.FC = () => {
     if (!formData.link || formData.categories.length === 0) {
       return;
     }
-    
+
     setIsButtonPressed(true);
     await submit(formData);
-    
+
     setTimeout(() => {
       setIsButtonPressed(false);
     }, 200);
   };
-  
+
   useEffect(() => {
     if (response?.success) {
       setIsSuccess(true);
       setFormData({ link: '', categories: [] });
-      
+
       setTimeout(() => {
         setIsSuccess(false);
         reset();
@@ -80,7 +76,7 @@ const LinkForm: React.FC = () => {
     }
   }, [response, reset]);
 
-  const selectedCategories = formData.categories.map(id => 
+  const selectedCategories = formData.categories.map(id =>
     categories.find(cat => cat.id === id)
   ).filter(Boolean) as Category[];
 
@@ -96,7 +92,7 @@ const LinkForm: React.FC = () => {
             className="w-full bg-neutral-800/80 backdrop-blur-sm text-white py-5 px-6 rounded-full text-lg placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300"
           />
         </div>
-        
+
         <div className="relative">
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -121,21 +117,20 @@ const LinkForm: React.FC = () => {
             ) : (
               <span className="text-neutral-500">Select categories</span>
             )}
-            <ChevronDown 
-              size={20} 
-              className={`text-neutral-400 transition-transform duration-300 ml-auto ${isDropdownOpen ? 'rotate-180' : ''}`} 
+            <ChevronDown
+              size={20}
+              className={`text-neutral-400 transition-transform duration-300 ml-auto ${isDropdownOpen ? 'rotate-180' : ''}`}
             />
           </button>
-          
+
           {isDropdownOpen && (
             <div className="absolute left-0 right-0 mt-2 bg-neutral-800 rounded-xl overflow-hidden z-10 shadow-lg transform origin-top transition-all duration-300 animate-dropdown max-h-64 overflow-y-auto hide-scrollbar">
               {categories.map((category) => (
                 <button
                   key={category.id}
                   onClick={() => handleCategorySelect(category.id)}
-                  className={`w-full text-left py-3 px-6 text-white hover:bg-neutral-700 transition-colors duration-150 ${
-                    formData.categories.includes(category.id) ? 'bg-blue-600/20' : ''
-                  }`}
+                  className={`w-full text-left py-3 px-6 text-white hover:bg-neutral-700 transition-colors duration-150 ${formData.categories.includes(category.id) ? 'bg-blue-600/20' : ''
+                    }`}
                 >
                   {category.name}
                 </button>
@@ -143,7 +138,7 @@ const LinkForm: React.FC = () => {
             </div>
           )}
         </div>
-        
+
         <button
           onClick={handleSubmit}
           disabled={isLoading || !formData.link || formData.categories.length === 0}
@@ -169,7 +164,7 @@ const LinkForm: React.FC = () => {
             'Snip'
           )}
         </button>
-        
+
         {error && (
           <div className="mt-2 text-red-400 text-sm px-4">
             {error}
