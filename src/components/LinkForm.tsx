@@ -24,6 +24,7 @@ const LinkForm: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
     url: '',
     categories: [],
+    rotate: false,
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isButtonPressed, setIsButtonPressed] = useState(false);
@@ -47,6 +48,10 @@ const LinkForm: React.FC = () => {
 
   const handleLinkChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, url: e.target.value });
+  };
+
+  const handleRotateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({ ...formData, rotate: e.target.checked });
   };
 
   const handleCategorySelect = (categoryId: string) => {
@@ -81,7 +86,7 @@ const LinkForm: React.FC = () => {
   useEffect(() => {
     if (response?.success) {
       setIsSuccess(true);
-      setFormData({ url: '', categories: [] });
+      setFormData({ url: '', categories: [], rotate: false });
 
       setTimeout(() => {
         setIsSuccess(false);
@@ -151,6 +156,45 @@ const LinkForm: React.FC = () => {
               ))}
             </div>
           )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <label className="flex items-center gap-3 cursor-pointer group">
+            <div className="relative">
+              <input
+                type="checkbox"
+                checked={formData.rotate}
+                onChange={handleRotateChange}
+                className="sr-only"
+              />
+              <div className={`
+                w-6 h-6 rounded-lg border-2 transition-all duration-300 flex items-center justify-center
+                ${formData.rotate 
+                  ? 'bg-blue-600 border-blue-600 shadow-lg shadow-blue-600/25' 
+                  : 'bg-neutral-800/80 border-neutral-600 group-hover:border-neutral-500'
+                }
+              `}>
+                {formData.rotate && (
+                  <svg 
+                    className="w-4 h-4 text-white" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                  >
+                    <path 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      strokeWidth={3} 
+                      d="M5 13l4 4L19 7" 
+                    />
+                  </svg>
+                )}
+              </div>
+            </div>
+            <span className="text-white text-lg group-hover:text-blue-300 transition-colors duration-300">
+              Rotate
+            </span>
+          </label>
         </div>
 
         <button

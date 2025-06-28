@@ -6,6 +6,7 @@ export interface Category {
 export interface FormData {
   url: string;
   categories: string[];
+  rotate: boolean;
 }
 
 export interface ApiResponse {
