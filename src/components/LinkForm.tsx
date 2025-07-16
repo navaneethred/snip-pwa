@@ -17,6 +17,7 @@ const categories: Category[] = [
   { id: "nature", name: "Nature" },
   { id: "house", name: "House" },
   { id: "motivational", name: "Motivational" },
+  { id: "hot", name: "Hot" },
   { id: "others", name: "Others" },
 ];
 
@@ -169,23 +170,23 @@ const LinkForm: React.FC = () => {
               />
               <div className={`
                 w-6 h-6 rounded-lg border-2 transition-all duration-300 flex items-center justify-center
-                ${formData.rotate 
-                  ? 'bg-blue-600 border-blue-600 shadow-lg shadow-blue-600/25' 
+                ${formData.rotate
+                  ? 'bg-blue-600 border-blue-600 shadow-lg shadow-blue-600/25'
                   : 'bg-neutral-800/80 border-neutral-600 group-hover:border-neutral-500'
                 }
               `}>
                 {formData.rotate && (
-                  <svg 
-                    className="w-4 h-4 text-white" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
+                  <svg
+                    className="w-4 h-4 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round" 
-                      strokeWidth={3} 
-                      d="M5 13l4 4L19 7" 
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={3}
+                      d="M5 13l4 4L19 7"
                     />
                   </svg>
                 )}
