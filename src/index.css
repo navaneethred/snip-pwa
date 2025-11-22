@@ -10,10 +10,9 @@ html, body {
   @apply antialiased;
   padding: 0;
   margin: 0;
-  overflow: hidden;
+  /* Allow natural vertical scrolling; prevent horizontal scroll */
+  overflow-x: hidden;
   background-color: #000000;
-  height: 100vh;
-  height: var(--app-height);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -75,4 +74,21 @@ html, body {
     /* iOS height fix */
     height: -webkit-fill-available;
   }
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #1e1e1e;
+  color: #ffffff;
+  padding: 8px 16px;
+  z-index: 50;
+  font-weight: 600;
+  border-radius: 0 0 4px 0;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
 }

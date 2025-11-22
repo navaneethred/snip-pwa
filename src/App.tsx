@@ -21,19 +21,22 @@ function App() {
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col">
-      <div 
+      <a href="#main" className="skip-link">Skip to main content</a>
+      <div
         className="absolute inset-0 bg-cover bg-center z-0 opacity-30"
-        style={{ 
+        style={{
           backgroundImage: 'url(https://images.pexels.com/photos/3075993/pexels-photo-3075993.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)',
           filter: 'grayscale(100%)'
         }}
+        aria-hidden="true"
       ></div>
-      
       <div className="relative z-10 flex flex-col flex-1">
         <Header />
-        <div className="flex-1 flex flex-col justify-center">
-          <LinkForm />
-        </div>
+        <main id="main" className="flex-1 px-4 py-8 flex items-start lg:items-center justify-center">
+          <div className="w-full max-w-2xl mx-auto">
+            <LinkForm />
+          </div>
+        </main>
         <Footer />
       </div>
     </div>
