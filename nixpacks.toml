@@ -3,13 +3,13 @@ CI = "true"
 NODE_ENV = "production"
 
 [phases.setup]
-nixPkgs = ["nodejs_24"]
+nixPkgs = ["nodejs_18", "yarn-1_x"]
 
 [phases.install]
-cmds = ["npm ci --include=dev"]
+cmds = ["yarn install --frozen-lockfile"]
 
 [phases.build]
-cmds = ["npm run build"]
+cmds = ["yarn run build"]
 
 [start]
-cmd = "sh -c 'npm run start -- --host 0.0.0.0 --port ${PORT:-3000}'"
+cmd = "sh -c 'yarn start -- --host 0.0.0.0 --port ${PORT:-3000}'"
