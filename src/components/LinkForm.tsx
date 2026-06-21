@@ -23,8 +23,7 @@ const categories: Category[] = [
 const LinkForm: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({ url: '', categories: [], rotate: false });
   const [isSuccess, setIsSuccess] = useState(false);
-  const [lastSubmittedUrl, setLastSubmittedUrl] = useState<string | null>(null);
-  const { submit, isLoading, response, error, reset } = useApiSubmit();
+  const { submit, isLoading, error, reset } = useApiSubmit();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleCategoryToggle = (categoryId: string) => {
@@ -40,30 +39,27 @@ const LinkForm: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.url || formData.categories.length === 0) return;
-    setLastSubmittedUrl(formData.url);
-    await submit(formData);
+    setIsSuccess(false);
+    const result = await submit(formData);
+    if (result?.success) {
+      // Clear the form exactly once, here on success. Nothing else touches
+      // formData, so a URL pasted afterwards can never be clobbered.
+      setFormData({ url: '', categories: [], rotate: false });
+      setIsSuccess(true);
+      inputRef.current?.focus();
+    }
   };
 
+  // Auto-hide the success state after 2s. Keyed only on isSuccess so it does
+  // not re-run on every render or interfere with the form fields.
   useEffect(() => {
-    if (response?.success) {
-      setIsSuccess(true);
-      // Only clear if user has not already started typing a new URL
-      setFormData(prev => {
-        // If URL was changed after submit (does not match lastSubmittedUrl), don't wipe it
-        if (lastSubmittedUrl && prev.url && prev.url !== lastSubmittedUrl) {
-          return prev; // preserve in-progress new URL
-        }
-        return { url: '', categories: [], rotate: false };
-      });
-      inputRef.current?.focus();
-      const timeout = setTimeout(() => {
-        setIsSuccess(false);
-        reset();
-        setLastSubmittedUrl(null);
-      }, 2000);
-      return () => clearTimeout(timeout);
-    }
-  }, [response, reset, lastSubmittedUrl]);
+    if (!isSuccess) return;
+    const timeout = setTimeout(() => {
+      setIsSuccess(false);
+      reset();
+    }, 2000);
+    return () => clearTimeout(timeout);
+  }, [isSuccess, reset]);
 
   return (
     <form onSubmit={handleSubmit} className="px-2 sm:px-4 pb-6" aria-describedby="form-help">
